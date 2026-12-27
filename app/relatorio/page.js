@@ -45,7 +45,7 @@ export default function Relatorio() {
 
   return (
     <>
-      <nav><b>Poupei</b><Link href="/">Painel</Link><Link href="/relatorio" aria-current="page">Relatório</Link></nav>
+      <nav><b>Poupei</b><Link href="/app/">Painel</Link><Link href="/relatorio" aria-current="page">Relatório</Link></nav>
       <main>
         <div className="head"><h1>Relatório de economia</h1><button className="imprimir" onClick={() => window.print()}>Imprimir / salvar PDF</button></div>
         <div className="periodo">
