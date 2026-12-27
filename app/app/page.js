@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { MERC, KEY, brl, txt, dia, num, hoje, novoId, valido, soma, gerarCsv, lerCsv } from '../../lib/dados';
 
-const CORES = ['#17221d', '#79a98c', '#d4df52'];
+const CORES = ['#17221d', '#79a98c', '#d4df52', '#5e79d6', '#d97854', '#6d55a3', '#43a6a1', '#b59a31', '#ca6687', '#5f8f3e', '#d19a57', '#507c91', '#9a6651', '#88735f'];
 const TELAS = { painel: 'Visão geral', nova: 'Nova compra', compras: 'Compras' };
 const vazia = () => ({ id: novoId(), produto: '', pm: '', pi: '', qtd: '1' });
 
