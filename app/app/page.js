@@ -95,10 +95,16 @@ export default function App() {
     return { mes: m, nome: d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''), ...soma(itens.filter(i => i.data.startsWith(m))) };
   });
   const max = Math.max(1, ...ultimos.flatMap(u => [u.m, u.i]));
-  const porMercado = MERC.map(n => { const s = soma(lista.filter(i => i.mercado === n)); return s.m - s.i; });
+  const mercadosAtivos = MERC.map((nome, k) => {
+    const itensMercado = lista.filter(i => i.mercado === nome);
+    if (!itensMercado.length) return null;
+    const s = soma(itensMercado);
+    return { nome, cor: CORES[k], economia: s.m - s.i };
+  }).filter(Boolean);
+  const porMercado = mercadosAtivos.map(m => m.economia);
   const positivo = porMercado.reduce((a, v) => a + Math.max(0, v), 0);
   let angulo = 0;
-  const fatias = porMercado.map((v, k) => { const de = angulo; angulo += positivo ? Math.max(0, v) / positivo * 360 : 0; return `${CORES[k]} ${de}deg ${angulo}deg`; });
+  const fatias = mercadosAtivos.map((m) => { const de = angulo; angulo += positivo ? Math.max(0, m.economia) / positivo * 360 : 0; return `${m.cor} ${de}deg ${angulo}deg`; });
   const topo = lista.filter(i => i.pm > i.pi).sort((a, b) => (b.pm - b.pi) * b.qtd - (a.pm - a.pi) * a.qtd).slice(0, 5);
   const grupos = {};
   for (const i of lista) (grupos[`${i.data}|${i.mercado}`] ??= []).push(i);
@@ -146,7 +152,9 @@ export default function App() {
               </article>
               <article className="panel"><div className="panel-header"><div><h2>Economia por mercado</h2><p>Distribuição do período</p></div></div>
                 <div className="donut-v2" style={{ background: positivo ? `conic-gradient(${fatias.join(',')})` : '#edf0ec' }}><div className="donut-v2-inner"><strong>{brl(eco)}</strong><span>total</span></div></div>
-                <div className="market-list">{MERC.map((n, k) => <div className="market-row" key={n}><span className="market-name"><i style={{ background: CORES[k] }} />{n}</span><strong className={porMercado[k] < 0 ? 'negative' : ''}>{brl(porMercado[k])}</strong></div>)}</div>
+                {mercadosAtivos.length
+                  ? <div className="market-list">{mercadosAtivos.map(m => <div className="market-row" key={m.nome}><span className="market-name"><i style={{ background: m.cor }} />{m.nome}</span><strong className={m.economia < 0 ? 'negative' : ''}>{brl(m.economia)}</strong></div>)}</div>
+                  : <div className="empty-state">Nenhum mercado com lançamentos neste período.</div>}
               </article>
             </section>
 

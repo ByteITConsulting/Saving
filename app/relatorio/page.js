@@ -65,7 +65,7 @@ export default function Relatorio() {
             <div className="card">No supermercado seria<strong>{brl(t.m)}</strong></div>
             <div className="card">Pago na internet<strong>{brl(t.i)}</strong><span className="mut">{lista.length} item(ns)</span></div>
           </div>
-          <Tabela titulo="Por supermercado" coluna="Mercado" grupos={MERC.map(m => [m, lista.filter(i => i.mercado === m)])} />
+          <Tabela titulo="Por supermercado" coluna="Mercado" grupos={MERC.map(m => [m, lista.filter(i => i.mercado === m)]).filter(([, itens]) => itens.length)} />
           <Tabela titulo="Por mês" coluna="Mês" grupos={agrupar(lista, i => `${i.data.slice(5, 7)}/${i.data.slice(0, 4)}`)} />
           <div className="card"><h2>Compras do período</h2><div className="scroll"><table>
             <thead><tr><th>Data</th><th>Produto</th><th>Mercado</th><th>Qtd.</th><th>Economia</th></tr></thead>
